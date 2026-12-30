@@ -79,7 +79,7 @@ jobs:
         uses: actions/upload-pages-articfact@v3
         with:
           path: ./dist/index.html   # Define for the app.py since app.py generate a folder.
-          
+
       - name: Deploy staging app 
         env: 
           API_KEY: ${{ secrets.STAGING_SECRET}}     # The STAGING_SECRET is the name of the Environment secrets
@@ -109,7 +109,7 @@ jobs:
 
       - name: Loading secret Production app
         env:
-          API_KEY: ${{ secrets.PRODUCTION_SECRET}}
+          API_KEY: ${{ secrets.PRODUCTION_SECRET }}
         run: |
           echo "Deploying to: ${{ vars.PRODUCTION_VAR}}"
           python app.py
