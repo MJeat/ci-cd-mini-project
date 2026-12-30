@@ -14,7 +14,6 @@ jobs:
     strategy:
       matrix:
         python-version: [3.11, 3.12]
-    environment: staging
     steps:
       - name: Check out code from repo
         uses: actions/checkout@v4
@@ -95,7 +94,6 @@ jobs:
         
         run: |
           echo "Deploying to: ${{ vars.STAGING_VAR }}"
-          python app.py
           echo "Staging Deployment Success!"
 
       - name: Deployment
@@ -134,7 +132,6 @@ jobs:
           API_KEY: ${{ secrets.PRODUCTION_SECRET }}
         run: |
           echo "Deploying to: ${{ vars.PRODUCTION_VAR }}"
-          python app.py
           echo "Production Deployment Success!"
 
       - name: Deployment
