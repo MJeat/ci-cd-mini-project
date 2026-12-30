@@ -75,11 +75,14 @@ jobs:
       - name: Check out code from repo
         uses: actions/checkout@v4
       
-      - name: Create the folder
-        run: python app.py
+      - name: Install python  
+        uses: actions/setup-python@v5
         with: 
           python-version: 3.12
           cache: "pip"
+
+      - name: Create the folder
+        run: python app.py
 
       - name: Upload site 
         uses: actions/upload-pages-artifact@v3
@@ -112,11 +115,14 @@ jobs:
       - name: Check out code from repo
         uses: actions/checkout@v4
 
-      - name: Create the folder
-        run: python app.py
+      - name: Install python  
+        uses: actions/setup-python@v5
         with: 
           python-version: 3.12
           cache: "pip"
+
+      - name: Create the folder
+        run: python app.py
 
       - name: Upload site 
         uses: actions/upload-pages-artifact@v3
