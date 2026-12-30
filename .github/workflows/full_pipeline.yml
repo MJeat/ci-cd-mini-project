@@ -123,6 +123,8 @@ jobs:
           cache: "pip"
 
       - name: Create the folder
+        env:
+          APP_MODE: ${{vars.APP_MODE}}
         run: python app.py
 
       - name: Upload site 
