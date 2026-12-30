@@ -78,13 +78,17 @@ jobs:
         with: 
           python-version: 3.12
           cache: "pip"
+      
 
       - name: Create the folder
+        env:
+          APP_MODE: ${{ vars.APP_MODE }}
         run: python app.py
 
       - name: Upload site 
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
+          name: staging-site
           path: ./dist/   # Define for the app.py since app.py generate a folder.
 
       - name: Deploy staging app 
