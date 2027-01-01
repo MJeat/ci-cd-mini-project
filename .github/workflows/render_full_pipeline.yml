@@ -65,19 +65,19 @@ jobs:
             url: https://ci-cd-mini-project-staging.onrender.com
         
         steps:
-            - name: Check out repo
-              uses: actions/checkout@v4
+            # - name: Check out repo
+            #   uses: actions/checkout@v4
             
-            - name: Create the folder
-              env: 
-                APP_MODE: ${{vars.APP_MODE}}
-              run: python app.py
+            # - name: Create the folder
+            #   env: 
+            #     APP_MODE: ${{vars.APP_MODE}}
+            #   run: python app.py
                 
-            - name: Upload site 
-              uses: actions/upload-artifact@v4
-              with:
-                name: staging-site
-                path: ./dist/   # Define for the app.py since app.py generate a folder.
+            # - name: Upload site 
+            #   uses: actions/upload-artifact@v4
+            #   with:
+            #     name: staging-site
+            #     path: ./dist/   # Define for the app.py since app.py generate a folder.
 
             - name: Deploy Staging
               env: 
