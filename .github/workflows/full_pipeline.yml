@@ -111,7 +111,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: production
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url }}   # This URL is for GitHub usage only. If use want to deploy on Render or others, use your web URL
     steps:
       - name: Check out code from repo
         uses: actions/checkout@v4

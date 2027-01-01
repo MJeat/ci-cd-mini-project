@@ -1,0 +1,127 @@
+name: Render Version - Full Pipeline Workflow
+
+on:
+    push:
+        branches: ["main"]
+
+permissions:
+  contents: read
+  # pages: write
+  # id-token: write
+
+jobs:
+    test:
+        runs-on: ubuntu-latest
+        strategy:
+            matrix:
+                python-version: [3.11, 3.12]
+        
+        steps:
+            - name: Checkout Repo
+              uses: actions/checkout@v4
+
+            - name: Install python
+              uses: actions/setup-python@v5
+              with:
+                python-version: ${{ matrix.python-version }}
+                cache: 'pip'
+
+            - name: Install Dependencies
+              run: pip install -r requirements.txt
+
+            - name: Run test
+              run: pytest
+
+    lint:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout Repo
+              uses: actions/checkout@v4
+
+            - name: Install python
+              uses: actions/setup-python@v5
+              with:
+                python-version: 3.12
+                cache: 'pip'
+
+            - name: Install Dependencies
+              run: pip install -r requirements.txt
+
+            - name: Run Lint
+              run: ruff check .
+
+            - name: Run Formatter
+              run: ruff format --check .
+
+
+    staging:
+        needs: [test, lint]
+        runs-on: ubuntu-latest
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        environment: 
+            name: staging
+            url: https://ci-cd-mini-project-staging.onrender.com
+        
+        steps:
+            - name: Check out repo
+              uses: actions/checkout@v4
+            
+            - name: Create the folder
+              env: 
+                APP_MODE: ${{vars.APP_MODE}}
+              run: python app.py
+                
+            - name: Upload site 
+              uses: actions/upload-artifact@v4
+              with:
+                name: staging-site
+                path: ./dist/   # Define for the app.py since app.py generate a folder.
+
+            - name: Deploy Staging
+              env: 
+                DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_STAGING }}
+              run: curl -f -X POST "$DEPLOY_HOOK"
+
+            # Not needed since this below is for GitHub
+            # - name: Deployment
+            #   id: deployment
+            #   uses: actions/deploy-pages@v4
+
+
+    production:
+            needs: staging
+            runs-on: ubuntu-latest
+            if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+            environment: 
+                name: production
+                url: https://ci-cd-mini-project-qo9h.onrender.com
+            
+            steps:
+                - name: Check out repo
+                  uses: actions/checkout@v4
+                
+                - name: Create the folder
+                  env: 
+                    APP_MODE: ${{vars.APP_MODE}}
+                  run: python app.py
+                    
+                - name: Upload production site 
+                  uses: actions/upload-artifact@v4
+                  with:
+                    name: production-site
+                    path: ./dist/   # Define for the app.py since app.py generate a folder.
+
+                - name: Deploy Production
+                  env: 
+                    DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+                  run: curl -f -X POST "$DEPLOY_HOOK"
+
+                # Not needed since this below is for GitHub
+                # - name: Deployment
+                #   id: deployment
+                #   uses: actions/deploy-pages@v4
+
+
+    
+
+
