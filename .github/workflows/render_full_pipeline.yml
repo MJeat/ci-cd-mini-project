@@ -1,3 +1,5 @@
+# Note that the commented lines are for GitHub, not Render or other services. We have to use different syntax and logic for different services.
+
 name: Render Version - Full Pipeline Workflow
 
 on:
